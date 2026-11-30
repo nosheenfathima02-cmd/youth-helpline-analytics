@@ -1,0 +1,10 @@
+{
+  "raw_rows": 35359,
+  "duplicates_removed": 90,
+  "test_contacts_removed": 300,
+  "province_standardized": 333,
+  "province_unknown": 87,
+  "clean_contacts": 34969,
+  "conversations": 33754,
+  "reconciliation_bridge_balances": true
+}

@@ -1,0 +1,31 @@
+// DAX measures for the Youth Helpline Insights report.
+// Model: fact_conversations[date_key] (many) -> dim_date[date_key] (one). Mark dim_date as the date table.
+
+Conversations = COUNTROWS ( fact_conversations )
+
+Contacts = SUM ( fact_conversations[contacts] )
+
+Reconnections Merged = [Contacts] - [Conversations]
+
+Answered Within 5 Min % =
+DIVIDE ( SUM ( fact_conversations[answered_5min] ), [Conversations] )
+
+Completion Rate % =
+DIVIDE ( SUM ( fact_conversations[completed] ), [Conversations] )
+
+Median Wait (s) = MEDIAN ( fact_conversations[first_wait_seconds] )
+
+Avg Minutes per Conversation = AVERAGE ( fact_conversations[total_minutes] )
+
+Conversations PM =
+CALCULATE ( [Conversations], DATEADD ( dim_date[date], -1, MONTH ) )
+
+Conversations MoM % = DIVIDE ( [Conversations] - [Conversations PM], [Conversations PM] )
+
+Text Share % =
+DIVIDE ( CALCULATE ( [Conversations], fact_conversations[channel] = "text" ), [Conversations] )
+
+// Privacy: show "<10" instead of small counts in any visual shared outside the data team
+Conversations (Suppressed) =
+VAR n = [Conversations]
+RETURN IF ( n < 10, "<10", FORMAT ( n, "#,0" ) )
